@@ -7,10 +7,10 @@ SRGAN,loss,perceptual+adversarial,arxiv:1609.04802
 ESRGAN,year_published,2018,arxiv:1809.00219
 ESRGAN,backbone,RRDB,arxiv:1809.00219
 Real-ESRGAN,year_published,2021,arxiv:2107.10833
-SwinIR,year_published,2021,arxiv:2010.01073
-SwinIR,architecture,Swin Transformer,arxiv:2010.01073
-FRVSR,year_published,2018,arxiv:1812.02898
-FRVSR,paradigm,recurrent video SR,arxiv:1812.02898
-BasicVSR,year_published,2021,arxiv:2002.06378
+SwinIR,year_published,2021,arxiv:2108.10257
+SwinIR,architecture,Swin Transformer,arxiv:2108.10257
+FRVSR,year_published,2018,arxiv:1801.04590
+FRVSR,paradigm,recurrent video SR,arxiv:1801.04590
+BasicVSR,year_published,2021,arxiv:2012.02181
 HAT,year_published,2022,arxiv:2205.04437
-VRT,year_published,2022,arxiv:2206.02146
+VRT,year_published,2022,arxiv:2201.12288
