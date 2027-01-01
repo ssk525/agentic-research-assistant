@@ -84,6 +84,10 @@ def worker_node(state: AgentState) -> dict:
 		for r in _run_tool(sq):
 			if not isinstance(r, dict):
 				r = {"content": str(r)}
+			if r.get("error"):
+				# A refused or failed query is not evidence, so the draft must not cite it.
+				print(f"{sq.tool} returned an error: {r['error']}")
+				continue
 			new_evidence.append(
 				Evidence(
 					source=r.get("source") or r.get("url") or sq.tool,

@@ -6,6 +6,10 @@ Langfuse observability, and a Ragas eval suite.
 
 Run locally with Docker Compose (see Quickstart). Optional Langfuse tracing when `LANGFUSE_*` keys are set.
 
+> **Version 2 of this project is [CiteWright](https://github.com/ssk525/Citewright).** It adds hybrid
+> search, checks every claim against the passage it cites, and has measured results. This repo is kept
+> as version 1.
+
 ## What it does
 
 Given any research question over the indexed corpus, it:
@@ -47,11 +51,25 @@ Local (without Docker):
 ```bash
 python -m venv .venv && source .venv/bin/activate
 make install
-make download    # optional: pull the SR papers listed in the manifest
+make download    # optional: pull the SR papers in the manifest, ids checked against arXiv titles
 make ingest
 make seed
 make run
 ```
+
+## SQL guardrails
+
+The SQL comes from a model, so it is treated as untrusted:
+
+- It is parsed with `sqlglot`, and must be one `SELECT` that reads only the `facts` table. Writes,
+  locks, `SELECT INTO`, other schemas and functions outside a short allowlist are refused.
+- It runs in a read-only PostgreSQL transaction with a 5 second limit, and returns at most 50 rows.
+
+CI runs the attack queries and the read-only transaction against PostgreSQL 16.
+
+If you downloaded the corpus before January 2027, five papers were wrong. Run `make download` again,
+delete the PDFs it lists as not in the manifest, delete the `.chroma` folder, then run `make ingest`
+and `make seed`.
 
 ## Eval results
 
